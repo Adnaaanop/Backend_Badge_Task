@@ -1,0 +1,35 @@
+﻿
+
+ Stored Procedure Code
+
+
+CREATE PROCEDURE StudentsCrud
+    @Action NVARCHAR(50),
+    @Id INT = NULL,
+    @Name NVARCHAR(100) = NULL,
+    @Age INT = NULL,
+    @City NVARCHAR(100) = NULL,
+    @Email NVARCHAR(100) = NULL,
+    @Course NVARCHAR(100) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF @Action = 'GETALL_STUDENTS'
+        SELECT * FROM Students;
+
+    ELSE IF @Action = 'GETBYID_STUDENTS'
+        SELECT * FROM Students WHERE Id = @Id;
+
+    ELSE IF @Action = 'INSERT'
+        INSERT INTO Students (Name, Age, City, Email, Course)
+        VALUES (@Name, @Age, @City, @Email, @Course);
+
+    ELSE IF @Action = 'UPDATE'
+        UPDATE Students
+        SET Name = @Name, Age = @Age, City = @City, Email = @Email, Course = @Course
+        WHERE Id = @Id;
+
+    ELSE IF @Action = 'DELETE'
+        DELETE FROM Students WHERE Id = @Id;
+END;
